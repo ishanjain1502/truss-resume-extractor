@@ -1,0 +1,7 @@
+{
+  "must_include_skills": ["Python", "Django"],
+  "yoe_min": 2,
+  "yoe_max": 5,
+  "must_include_companies": ["Acme", "Globex"],
+  "forbidden_title_substrings": ["VP", "Chief", "CEO"]
+}
