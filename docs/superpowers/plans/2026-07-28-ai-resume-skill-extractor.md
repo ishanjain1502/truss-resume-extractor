@@ -4,13 +4,13 @@
 
 **Goal:** Ship a monolithic Truss package that extracts skills, full-time YOE, companies/work history, and suggested job titles from resume text or digital PDFs, with CLI + minimal web clients, runnable locally then on Render.
 
-**Architecture:** One Truss `Model` with `load` (warm Qwen2.5-1.5B), `preprocess` (text/PDF), `predict` (single-shot JSON + two-pass repair), and `postprocess` (skill merge, title overlap, companies derive, YOE union). Thin HTTP clients call `/predict`.
+**Architecture:** One Truss `Model` with `load` (warm Qwen2.5-0.5B), `preprocess` (text/PDF), `predict` (single-shot JSON + two-pass repair), and `postprocess` (skill merge, title overlap, companies derive, YOE union). Thin HTTP clients call `/predict`.
 
 **Tech Stack:** Python 3.11+, Truss, PyTorch CPU + transformers, pydantic v2, pymupdf, pytest, FastAPI (web client only), httpx/requests (CLI).
 
 ## Global Constraints
 
-- Default model: `Qwen/Qwen2.5-1.5B-Instruct` (fallback `Qwen/Qwen2.5-0.5B-Instruct` via env `MODEL_ID`)
+- Default model: `Qwen/Qwen2.5-0.5B-Instruct` (override to `Qwen/Qwen2.5-1.5B-Instruct` via env `MODEL_ID` when disk/RAM allow)
 - Pin HF revision in `config.yaml` / model constants once chosen at implement time
 - Digital PDF text only in v1 — no OCR
 - If both `resume_text` and `resume_pdf_b64` present → prefer text

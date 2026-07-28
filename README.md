@@ -19,10 +19,10 @@ Unit tests use a **stub LLM** — no model download required.
 uvicorn serve_app:app --host 0.0.0.0 --port 8000
 ```
 
-First startup downloads **Qwen2.5-1.5B-Instruct** (~3GB) and loads it once into memory. Use a smaller model if RAM is tight:
+First startup downloads **Qwen2.5-0.5B-Instruct** (~1GB) and loads it once into memory. For better quality on a larger machine:
 
 ```bash
-set MODEL_ID=Qwen/Qwen2.5-0.5B-Instruct
+set MODEL_ID=Qwen/Qwen2.5-1.5B-Instruct
 uvicorn serve_app:app --host 0.0.0.0 --port 8000
 ```
 
@@ -76,8 +76,8 @@ If both are sent, **text wins**. Scanned PDFs (no embedded text) return **422** 
 
 1. Push repo to GitHub.
 2. Create a **Web Service** on Render using the `Dockerfile`.
-3. Set env `MODEL_ID` (default `Qwen/Qwen2.5-1.5B-Instruct`).
-4. Plan for **≥8GB RAM** on CPU; free tier may sleep — first request after idle is slow.
+3. Set env `MODEL_ID` (default `Qwen/Qwen2.5-0.5B-Instruct`).
+4. Plan for **≥2–4GB RAM** on CPU for 0.5B; free tier may sleep — first request after idle is slow.
 5. Point clients at the Render URL: `PREDICT_URL=https://your-service.onrender.com`.
 
 ## Pipeline (path A)
@@ -101,5 +101,5 @@ python scripts/make_sample_pdf.py
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `MODEL_ID` | `Qwen/Qwen2.5-1.5B-Instruct` | Hugging Face model id |
+| `MODEL_ID` | `Qwen/Qwen2.5-0.5B-Instruct` | Hugging Face model id |
 | `PREDICT_URL` | `http://127.0.0.1:8000` | Target API for CLI/web |

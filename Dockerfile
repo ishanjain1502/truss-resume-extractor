@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir -r requirements-model.txt
 COPY model ./model
 COPY serve_app.py .
 
-ENV MODEL_ID=Qwen/Qwen2.5-1.5B-Instruct
+ENV MODEL_ID=Qwen/Qwen2.5-0.5B-Instruct
 ENV PORT=8000
 
 EXPOSE 8000

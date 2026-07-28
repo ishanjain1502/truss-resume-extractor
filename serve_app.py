@@ -9,7 +9,7 @@ from model.model import Model
 model = Model(
     config={
         "model_metadata": {
-            "model_id": os.environ.get("MODEL_ID", "Qwen/Qwen2.5-1.5B-Instruct")
+            "model_id": os.environ.get("MODEL_ID", "Qwen/Qwen2.5-0.5B-Instruct")
         }
     }
 )

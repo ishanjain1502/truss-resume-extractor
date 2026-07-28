@@ -2,7 +2,7 @@ model_name: resume-skill-extractor
 python_version: py311
 resources:
   cpu: "2"
-  memory: 8Gi
+  memory: 4Gi
   use_gpu: false
 requirements:
   - torch==2.4.1

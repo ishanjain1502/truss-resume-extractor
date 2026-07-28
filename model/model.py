@@ -19,7 +19,7 @@ class Model:
         self._model_name = os.environ.get(
             "MODEL_ID",
             (self._config.get("model_metadata") or {}).get(
-                "model_id", "Qwen/Qwen2.5-1.5B-Instruct"
+                "model_id", "Qwen/Qwen2.5-0.5B-Instruct"
             ),
         )
         self._as_of = date.today()

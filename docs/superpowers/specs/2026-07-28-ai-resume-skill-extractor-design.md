@@ -102,7 +102,7 @@ Stable across paths A → B → C:
   "suggested_job_titles": ["Backend Engineer", "Full Stack Engineer"],
   "meta": {
     "warnings": [],
-    "model": "Qwen2.5-1.5B-Instruct",
+    "model": "Qwen2.5-0.5B-Instruct",
     "repair_passes": 0
   }
 }
@@ -151,7 +151,7 @@ Stable across paths A → B → C:
 
 ## Model & resources
 
-- **v1 model:** Default **Qwen2.5-1.5B-Instruct**; fall back to **0.5B** if Render RAM is insufficient. Pin Hugging Face revision in `config.yaml` for reproducibility.
+- **v1 model:** Default **Qwen2.5-0.5B-Instruct** (Render disk/RAM friendly); use **1.5B** via `MODEL_ID` when storage allows. Pin Hugging Face revision in `config.yaml` for reproducibility.
 - **Decoding:** Prefer constrained/JSON-friendly generation + low temperature + capped `max_tokens`; validate with Pydantic
 - **Warmth:** `load()` once per process; do not reload weights per request
 - **Cold start (Render free sleep):** UX warmup on page load (`/health` or light ping); optional keep-alive ping; consider smaller quantized variant if RAM is tight
