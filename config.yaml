@@ -15,6 +15,6 @@ requirements:
 runtime:
   predict_concurrency: 1
 model_metadata:
-  model_id: Qwen/Qwen2.5-1.5B-Instruct
+  model_id: Qwen/Qwen2.5-0.5B-Instruct
   # Set after first successful download, e.g.:
   # model_revision: "<sha>"
